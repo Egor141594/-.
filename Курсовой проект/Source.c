@@ -50,8 +50,7 @@ void graph(double (*f)(double), double x1, double x2, char name) {
             if (!found) {
                 mn = mx = yb[i];
                 found = 1;
-            }
-            else {
+            } else {
                 if (yb[i] < mn) mn = yb[i];
                 if (yb[i] > mx) mx = yb[i];
             }
@@ -59,7 +58,7 @@ void graph(double (*f)(double), double x1, double x2, char name) {
     }
 
     if (!found) {
-        printf("Нет точек для графика\n");
+        printf("РќРµС‚ С‚РѕС‡РµРє РґР»СЏ РіСЂР°С„РёРєР°\n");
         return;
     }
     if (mn == mx) {
@@ -88,7 +87,7 @@ void graph(double (*f)(double), double x1, double x2, char name) {
         }
     }
 
-    printf("\nГрафик %c(x):\n\n", name);
+    printf("\nР“СЂР°С„РёРє %c(x):\n\n", name);
     for (int r = 0; r < H; r++) {
         double ty = mx - (mx - mn) * r / (H - 1);
         printf("%8.2lf |", ty);
@@ -169,14 +168,14 @@ int main() {
     int ch;
 
     while (1) {
-        printf("\n=== Вариант 23 | Функция: %c(x) ===\n", fname);
-        printf("1 - Выбрать функцию (Y / V)\n");
-        printf("2 - Значение в точке\n");
-        printf("3 - Таблица\n");
-        printf("4 - График\n");
-        printf("5 - Массив\n");
-        printf("0 - Выход\n");
-        printf("Выбор: ");
+        printf("\n=== Р’Р°СЂРёР°РЅС‚ 23 | Р¤СѓРЅРєС†РёСЏ: %c(x) ===\n", fname);
+        printf("1 - Р’С‹Р±СЂР°С‚СЊ С„СѓРЅРєС†РёСЋ (Y / V)\n");
+        printf("2 - Р—РЅР°С‡РµРЅРёРµ РІ С‚РѕС‡РєРµ\n");
+        printf("3 - РўР°Р±Р»РёС†Р°\n");
+        printf("4 - Р“СЂР°С„РёРє\n");
+        printf("5 - РњР°СЃСЃРёРІ\n");
+        printf("0 - Р’С‹С…РѕРґ\n");
+        printf("Р’С‹Р±РѕСЂ: ");
         if (scanf("%d", &ch) != 1) {
             while (getchar() != '\n');
             continue;
@@ -196,7 +195,7 @@ int main() {
             printf("x = ");
             if (scanf("%lf", &x) == 1) {
                 double r = f(x);
-                if (isnan(r)) printf("%c(%.4lf) не определена\n", fname, x);
+                if (isnan(r)) printf("%c(%.4lf) РЅРµ РѕРїСЂРµРґРµР»РµРЅР°\n", fname, x);
                 else printf("%c(%.4lf) = %.6lf\n", fname, x, r);
             }
         }
@@ -205,14 +204,14 @@ int main() {
             int type;
             printf("a, b, h: ");
             if (scanf("%lf %lf %lf", &a, &b, &h) == 3 && h > 0 && a <= b) {
-                printf("Промежуток (1-[a;b], 2-(a;b), 3-[a;b), 4-(a;b]): ");
+                printf("РџСЂРѕРјРµР¶СѓС‚РѕРє (1-[a;b], 2-(a;b), 3-[a;b), 4-(a;b]): ");
                 if (scanf("%d", &type) == 1 && type >= 1 && type <= 4) {
                     double x[N], y[N];
                     int cnt = tabl(f, a, b, h, type, x, y);
                     printf("\n     x      |    %c(x)\n", fname);
                     printf("------------+-------------\n");
                     for (int i = 0; i < cnt; i++) {
-                        if (isnan(y[i])) printf("%10.4lf | не опред.\n", x[i]);
+                        if (isnan(y[i])) printf("%10.4lf | РЅРµ РѕРїСЂРµРґ.\n", x[i]);
                         else printf("%10.4lf | %11.6lf\n", x[i], y[i]);
                     }
                 }
@@ -220,7 +219,7 @@ int main() {
         }
         else if (ch == 4) {
             double x1, x2;
-            printf("x1 и x2: ");
+            printf("x1 Рё x2: ");
             if (scanf("%lf %lf", &x1, &x2) == 2 && x1 < x2) {
                 graph(f, x1, x2, fname);
             }
@@ -229,12 +228,12 @@ int main() {
             int mode, n = 0;
             double x[N], y[N];
 
-            printf("\n1 - 10 точек (xmin + i*dx)\n");
-            printf("2 - Вручную\n");
-            printf("3 - Случайно [a; b]\n");
-            printf("4 - Равномерно [a; b]\n");
-            printf("5 - Из файла\n");
-            printf("Выбор: ");
+            printf("\n1 - 10 С‚РѕС‡РµРє (xmin + i*dx)\n");
+            printf("2 - Р’СЂСѓС‡РЅСѓСЋ\n");
+            printf("3 - РЎР»СѓС‡Р°Р№РЅРѕ [a; b]\n");
+            printf("4 - Р Р°РІРЅРѕРјРµСЂРЅРѕ [a; b]\n");
+            printf("5 - РР· С„Р°Р№Р»Р°\n");
+            printf("Р’С‹Р±РѕСЂ: ");
             if (scanf("%d", &mode) != 1) {
                 while (getchar() != '\n');
                 continue;
@@ -242,36 +241,34 @@ int main() {
 
             if (mode == 1) {
                 double xmin, dx;
-                printf("xmin и dx: ");
+                printf("xmin Рё dx: ");
                 if (scanf("%lf %lf", &xmin, &dx) == 2) {
                     n = 10;
                     for (int i = 0; i < n; i++) x[i] = xmin + i * dx;
                 }
             }
             else if (mode == 2) {
-                printf("Кол-во элементов (1..%d): ", N);
+                printf("РљРѕР»-РІРѕ СЌР»РµРјРµРЅС‚РѕРІ (1..%d): ", N);
                 if (scanf("%d", &n) == 1 && n >= 1 && n <= N) {
                     for (int i = 0; i < n; i++) {
                         printf("x[%d] = ", i);
                         scanf("%lf", &x[i]);
                     }
-                }
-                else n = 0;
+                } else n = 0;
             }
             else if (mode == 3 || mode == 4) {
                 double a, b;
-                printf("Кол-во, a, b: ");
+                printf("РљРѕР»-РІРѕ, a, b: ");
                 if (scanf("%d %lf %lf", &n, &a, &b) == 3 && n >= 1 && n <= N && a <= b) {
                     for (int i = 0; i < n; i++) {
                         if (mode == 3) x[i] = a + (b - a) * rand() / RAND_MAX;
                         else x[i] = (n == 1) ? a : a + (b - a) * i / (n - 1);
                     }
-                }
-                else n = 0;
+                } else n = 0;
             }
             else if (mode == 5) {
                 char fn[64];
-                printf("Файл: ");
+                printf("Р¤Р°Р№Р»: ");
                 scanf("%63s", fn);
                 FILE* fp = fopen(fn, "r");
                 if (fp) {
@@ -281,7 +278,7 @@ int main() {
             }
 
             if (n <= 0) {
-                printf("Нет данных\n");
+                printf("РќРµС‚ РґР°РЅРЅС‹С…\n");
                 continue;
             }
 
@@ -291,18 +288,18 @@ int main() {
                 printf("\n # |     x      |    %c(x)\n", fname);
                 printf("---+------------+-------------\n");
                 for (int i = 0; i < n; i++) {
-                    if (isnan(y[i])) printf("%2d | %10.4lf | не опред.\n", i + 1, x[i]);
+                    if (isnan(y[i])) printf("%2d | %10.4lf | РЅРµ РѕРїСЂРµРґ.\n", i + 1, x[i]);
                     else printf("%2d | %10.4lf | %11.6lf\n", i + 1, x[i], y[i]);
                 }
 
-                printf("\n1 - Сдвиг вправо (min по модулю в начало)\n");
-                printf("2 - Сортировка по возрастанию\n");
-                printf("3 - Сортировка по убыванию\n");
-                printf("4 - Поиск значения\n");
-                printf("5 - Среднее значение\n");
-                printf("6 - Записать в файл\n");
-                printf("0 - Назад\n");
-                printf("Выбор: ");
+                printf("\n1 - РЎРґРІРёРі РІРїСЂР°РІРѕ (min РїРѕ РјРѕРґСѓР»СЋ РІ РЅР°С‡Р°Р»Рѕ)\n");
+                printf("2 - РЎРѕСЂС‚РёСЂРѕРІРєР° РїРѕ РІРѕР·СЂР°СЃС‚Р°РЅРёСЋ\n");
+                printf("3 - РЎРѕСЂС‚РёСЂРѕРІРєР° РїРѕ СѓР±С‹РІР°РЅРёСЋ\n");
+                printf("4 - РџРѕРёСЃРє Р·РЅР°С‡РµРЅРёСЏ\n");
+                printf("5 - РЎСЂРµРґРЅРµРµ Р·РЅР°С‡РµРЅРёРµ\n");
+                printf("6 - Р—Р°РїРёСЃР°С‚СЊ РІ С„Р°Р№Р»\n");
+                printf("0 - РќР°Р·Р°Рґ\n");
+                printf("Р’С‹Р±РѕСЂ: ");
 
                 int op;
                 if (scanf("%d", &op) != 1) {
@@ -316,30 +313,30 @@ int main() {
                 else if (op == 3) sort_arr(x, y, n, 2);
                 else if (op == 4) {
                     double val;
-                    printf("Значение: ");
+                    printf("Р—РЅР°С‡РµРЅРёРµ: ");
                     if (scanf("%lf", &val) == 1) {
                         int idx = find_val(y, n, val);
-                        if (idx == -1) printf("Не найдено\n");
-                        else printf("Индекс %d (x = %.4lf, y = %.6lf)\n", idx, x[idx], y[idx]);
+                        if (idx == -1) printf("РќРµ РЅР°Р№РґРµРЅРѕ\n");
+                        else printf("РРЅРґРµРєСЃ %d (x = %.4lf, y = %.6lf)\n", idx, x[idx], y[idx]);
                     }
                 }
                 else if (op == 5) {
                     double avg = avg_val(y, n);
-                    if (isnan(avg)) printf("Нет значений\n");
-                    else printf("Среднее = %.6lf\n", avg);
+                    if (isnan(avg)) printf("РќРµС‚ Р·РЅР°С‡РµРЅРёР№\n");
+                    else printf("РЎСЂРµРґРЅРµРµ = %.6lf\n", avg);
                 }
                 else if (op == 6) {
                     char out[64];
-                    printf("Имя файла: ");
+                    printf("РРјСЏ С„Р°Р№Р»Р°: ");
                     scanf("%63s", out);
                     FILE* fp = fopen(out, "w");
                     if (fp) {
                         for (int i = 0; i < n; i++) {
-                            if (isnan(y[i])) fprintf(fp, "%d: x = %.4lf | не опред.\n", i + 1, x[i]);
+                            if (isnan(y[i])) fprintf(fp, "%d: x = %.4lf | РЅРµ РѕРїСЂРµРґ.\n", i + 1, x[i]);
                             else fprintf(fp, "%d: x = %.4lf | y = %.6lf\n", i + 1, x[i], y[i]);
                         }
                         fclose(fp);
-                        printf("Записано\n");
+                        printf("Р—Р°РїРёСЃР°РЅРѕ\n");
                     }
                 }
             }
